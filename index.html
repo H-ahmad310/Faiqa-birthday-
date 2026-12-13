@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7c5e8">
+<title>Happy Birthday Faiqa Bakhtawar!</title>
+<style>
+:root{--pink:#ff75b5;--deep:#8d4bc2;--ink:#54245f;--cream:#fff8fd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);overflow-x:hidden;background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#ffe3f2,#e9d9ff 55%,#ffd8ed);background-size:38px 38px,cover}
+button{font:inherit}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px;position:relative;isolation:isolate}
+.card{width:min(100%,650px);text-align:center;padding:34px 22px;border:1px solid #ffffffb8;border-radius:30px;background:#ffffffb8;box-shadow:0 18px 60px #8d4bc229;backdrop-filter:blur(10px);position:relative;z-index:2}
+.kicker{font:700  .78rem/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a14f9c}
+h1{font-size:clamp(2.3rem,10vw,4.5rem);line-height:1.02;margin:14px 0;color:#9a4f9e;text-shadow:2px 3px 0 #fff}
+h2{font-size:clamp(1.9rem,7vw,3rem);margin:8px 0 18px;color:#944b9b}
+p{font:1.08rem/1.7 Arial,sans-serif;color:#704878}
+.name{display:block;color:#e45a9e}
+.primary{border:0;border-radius:999px;padding:15px 25px;margin-top:16px;background:linear-gradient(110deg,#ff72b2,#a76bea);color:white;font:700 1rem Arial,sans-serif;box-shadow:0 9px 22px #bd69b955;cursor:pointer;transition:transform .2s}
+.primary:active{transform:scale(.97)}
+.small{font: .85rem/1.5 Arial,sans-serif;color:#986e9d;margin-top:18px}
+.balloon{position:fixed;bottom:-150px;width:48px;height:62px;border-radius:50% 50% 46% 46%;z-index:1;opacity:.82;animation:floatUp linear infinite;pointer-events:none;box-shadow:inset -8px -8px 0 #0000000c}
+.balloon:after{content:"";position:absolute;bottom:-10px;left:21px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:11px solid currentColor}
+.balloon:before{content:"";position:absolute;top:61px;left:23px;width:1px;height:65px;background:#a77caa88}
+@keyframes floatUp{to{transform:translateY(-125vh) rotate(12deg)}}
+.hidden{display:none!important}
+.cake-wrap{margin:24px auto 8px;width:230px;height:190px;position:relative}
+.cake{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:190px;height:100px;border-radius:16px 16px 22px 22px;background:linear-gradient(#ffb4d7 0 18%,#fff0fa 18% 35%,#e98abc 35% 100%);box-shadow:0 12px 0 #d36b9e}
+.cake:before{content:"";position:absolute;top:-14px;left:0;width:100%;height:30px;border-radius:50%;background:#fff0fa;border-bottom:8px solid #f3a3cb}
+.plate{position:absolute;bottom:0;left:10px;width:210px;height:15px;border-radius:50%;background:#c6a0d9}
+.candle{position:absolute;bottom:108px;left:50%;transform:translateX(-50%);width:12px;height:52px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,#bb75df 6px 12px)}
+.flame{position:absolute;top:-23px;left:1px;width:11px;height:19px;border-radius:50% 50% 50% 0;transform:rotate(45deg);background:#ffb52e;box-shadow:0 0 18px #ffb52e;animation:flicker .6s infinite alternate}
+@keyframes flicker{to{transform:rotate(40deg) scale(.8);opacity:.8}}
+.cake-cut .flame{display:none}
+.message{max-width:520px;margin:0 auto;padding:22px;border-radius:22px;background:#fff9;border:1px solid white}
+.signature{font-size:1.4rem;color:#c64e91;font-style:italic}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:6;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.9}}
+footer{font: .75rem Arial,sans-serif;color:#9a72a1;margin-top:24px}
+@media(min-width:700px){.card{padding:48px 42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div id="balloons" aria-hidden="true"></div>
+
+<main>
+<section class="screen" id="welcome">
+  <div class="card">
+    <div class="kicker">A little surprise made with love</div>
+    <h1>Happy Birthday<span class="name">Faiqa Bakhtawar!</span></h1>
+    <p>Today is all about you. Ready for a little birthday magic?</p>
+    <button class="primary" id="openBtn">Open Your Surprise ✨</button>
+    <div class="small">Turn your sound on for your favourite birthday song, if you like.</div>
+  </div>
+</section>
+
+<section class="screen hidden" id="celebration">
+  <div class="card">
+    <div class="kicker">Make a wish, birthday girl</div>
+    <h2>It's Cake Time! 🎂</h2>
+    <p>A special cake for a very special person.</p>
+    <div class="cake-wrap" id="cake">
+      <div class="plate"></div><div class="cake"></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <p id="candleHint">Close your eyes, make a wish, and blow out the candle!</p>
+    <button class="primary" id="blowBtn">Blow the Candle 🕯️</button>
+    <div class="small">Tap the button to start the fireworks!</div>
+  </div>
+</section>
+
+<section class="screen hidden" id="wishes">
+  <div class="card">
+    <div class="kicker">From the heart</div>
+    <h2>Dear Faiqa 💗</h2>
+    <div class="message">
+      <p>May your birthday be as beautiful, bright, and wonderful as your smile.</p>
+      <p>May this new year of your life bring you endless happiness, good health, success, and countless reasons to laugh. May every dream you hold close find its way to you.</p>
+      <p>Keep shining, keep smiling, and always remember how special you are. You deserve all the love and happiness in the world.</p>
+      <p class="signature">Happy Birthday, Faiqa Bakhtawar! 💕</p>
+    </div>
+    <button class="primary" id="againBtn">Celebrate Again 🎉</button>
+    <footer>Made especially for Faiqa Bakhtawar with lots of love.</footer>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const colors = ['#ff78b7','#b77bf1','#ffd166','#ff9fbc','#a78bfa','#fff'];
+function makeBalloons(){
+  const holder=$('balloons');
+  for(let i=0;i<13;i++){
+    const b=document.createElement('div'); b.className='balloon';
+    b.style.left=(Math.random()*100)+'vw';
+    b.style.background=colors[i%colors.length];
+    b.style.color=colors[i%colors.length];
+    b.style.animationDuration=(9+Math.random()*10)+'s';
+    b.style.animationDelay=(-Math.random()*16)+'s';
+    b.style.transform=`scale(${.65+Math.random()*.65})`;
+    holder.appendChild(b);
+  }
+}
+function show(id){['welcome','celebration','wishes'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function confetti(count=100){
+  for(let i=0;i<count;i++){
+    const c=document.createElement('i');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*.8)+'s';
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6500);
+  }
+}
+const canvas=$('fireworks'),ctx=canvas.getContext('2d');let particles=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+addEventListener('resize',resize);resize();
+function burst(x,y){
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<55;i++){const a=Math.PI*2*i/55,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70,color});}
+}
+function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.min(1,p.life/22);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.3,0,Math.PI*2);ctx.fill();});
+  ctx.globalAlpha=1;requestAnimationFrame(animate);
+}
+animate();
+function fireworksShow(){
+  for(let i=0;i<9;i++)setTimeout(()=>burst(35+Math.random()*(innerWidth-70),50+Math.random()*(innerHeight*.55)),i*330);
+  confetti(120);
+}
+$('openBtn').addEventListener('click',()=>{show('celebration');confetti(55);});
+$('blowBtn').addEventListener('click',()=>{
+  $('cake').classList.add('cake-cut');$('candleHint').textContent='Wish made! May it come true. ✨';
+  $('blowBtn').disabled=true;$('blowBtn').textContent='Your wish is on its way 💖';
+  fireworksShow();
+  setTimeout(()=>{show('wishes');fireworksShow();},2600);
+});
+$('againBtn').addEventListener('click',()=>{
+  $('cake').classList.remove('cake-cut');$('blowBtn').disabled=false;
+  $('blowBtn').textContent='Blow the Candle 🕯️';$('candleHint').textContent='Close your eyes, make a wish, and blow out the candle!';
+  show('welcome');confetti(60);
+});
+makeBalloons();
+</script>
+</body>
+</html>
